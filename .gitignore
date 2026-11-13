@@ -1,0 +1,50 @@
+# 首次同步采用允许清单；新增文件须先审查，再精确放行。
+# 此规则不保护已跟踪文件，也不会清除历史中的敏感内容。
+/*
+!/.gitignore
+!/AGENTS.md
+!/docs/
+!/选题报告优化稿.md
+!/选题最终评估.md
+/docs/*
+!/docs/PROJECT_CONTEXT.md
+
+# 即使以后扩大允许清单，下列本地资料仍默认排除。
+.env
+.env.*
+*.local.*
+application-local.yml
+application-local.yaml
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+.workbuddy/
+.screenshots/
+.idea/
+.vscode/
+node_modules/
+__pycache__/
+.venv/
+venv/
+.pytest_cache/
+dist/
+build/
+target/
+*.log
+*.tmp
+*.bak
+~$*
+Thumbs.db
+.DS_Store
+
+# 报告、课程资料、汇报、题库须单独核对隐私与授权；原件留在本地。
+*.doc
+*.docx
+*.ppt
+*.pptx
+*.pdf
+*.zip
+*.7z
+/[[]题库[]]交互式刷题页面.html
