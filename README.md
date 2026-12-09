@@ -50,6 +50,10 @@ $$A_k \leftarrow A_k + x_k x_k^\top, \qquad b_k \leftarrow b_k + r \cdot x_k$$
 
 ---
 
+## 系统架构
+
+前端 Vue 3 SPA → REST `/api/v1` → Spring Boot 模块化单体（auth / practice / question / recommendation / records / shared）→ MySQL 8；离线实验是独立的 Python 工具链。认证使用 Spring Security 会话与 CSRF 保护；LinUCB 模型按“用户 × 章节”存储。
+
 ## 项目目录结构
 
 ```text
@@ -202,6 +206,13 @@ npm --prefix frontend run dev
 | 离线实验与数值复算 | `python -m unittest discover -s experiments` & `experiments/fixtures` | 20 项仿真确定性与配对统计测试 + 12 项 G4 跨语言原始行复算测试 |
 
 ---
+
+## 已知限制与许可证
+
+- 离线测试不需要数据库；完整联跑与集成测试需要 MySQL 8.0.17+。
+- `experiments` 的 2 项分析测试需要 `matplotlib`；未安装时 unittest 会记录 1 个导入错误。
+- 项目当前**未声明 LICENSE**，默认保留所有权利；Public ≠ Open Source。是否需要开源由作者决定。
+- 真实题库、用户学习数据与本地证据不入库。
 
 ## 隐私与安全说明
 
