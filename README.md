@@ -126,6 +126,8 @@ python -m unittest discover -s experiments
 python -m unittest discover -s experiments/fixtures
 ```
 
+> 说明：`experiments/test_formal_analysis.py` 依赖 `matplotlib`（见 `experiments/requirements-windows.txt`），未安装时该模块会因导入失败而报错；本次实测 18 项通过、1 项因缺少该依赖未执行（完整为 20 项）。Windows 下请保留仓库根目录的 `.gitattributes`，它禁止 Git 对 `experiments/config/main.frozen.json` 做换行符转换，确保冻结配置的 SHA256 校验一致。
+
 ### 3. 本地启动预览
 
 #### 方式 A：无数据库健康预览
