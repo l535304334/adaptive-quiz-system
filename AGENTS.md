@@ -31,8 +31,8 @@ python -m unittest discover -s experiments/fixtures
 ## 代码与数据约定
 
 - Java 17；后端按 `auth / practice / question / recommendation / records / shared` 分包，依赖方向为 Controller → Service → Mapper。
-- 前端 Vue 3 + TypeScript；内容与类型分别放在 `src/content/`、`src/types/`。
-- 数据库变更必须同时更新 `backend/src/main/resources/db/migration/` 与 `docs/architecture/storage-schema.md`。
+- 前端 Vue 3 + TypeScript；入口为 `frontend/src/main.ts`，接口封装在 `frontend/src/api/`，页面组件为 `frontend/src/*.vue`，测试在 `frontend/test/`。
+- 数据库变更必须同时更新 `backend/src/main/resources/db/migration/` 与 `docs/architecture.md` 中的数据契约说明。
 - 不提交真实题库、用户学习数据、浏览器导出、`.env`、真实凭据或本机绝对路径。
 - 冻结配置 `experiments/config/main.frozen.json` 含 SHA256 校验，修改需同步更新校验值并说明原因。
 
@@ -46,4 +46,4 @@ python -m unittest discover -s experiments/fixtures
 ## 文档
 
 - README 是项目门面，数字与命令必须来自实测；无法验证的内容标注"未验证"。
-- 架构与数据契约以 `docs/architecture/` 为准；商业化文档以 `docs/commercial/` 为准，不混入内部过程记录。
+- 架构与数据契约以 `docs/architecture.md` 为准；README 面向使用者的说明必须与实测一致，不写入无法验证的内容。
