@@ -70,7 +70,7 @@ Python 离线仿真与数值审计 (experiments/ & db/)
 核心实现位于 [LinUcbRecommendation.java](../backend/src/main/java/app/quiz/recommendation/LinUcbRecommendation.java) 与 [LinUcbMath.java](../backend/src/main/java/app/quiz/recommendation/LinUcbMath.java)：
 
 1. **7 维特征构造（`context-v1`）**：
-   - 基于最近 20 次全局作答窗口（`GLOBAL_WINDOW = 20`）与最近 5 次章内作答窗口（`CHAPTER_WINDOW = 5`）、先验均值 `prior_mu = 0.5`、先验强度 `prior_kappa = 4`、计数缩放 `count_scale = 10`、间隔天数缩放 `elapsed_days_scale = 3` 与未练章节默认间隔特征 `0.5`，构造全部落在 $[0, 1]$ 的 7 维向量 $x$（其中 $x_0 = 1$，$x_3 = q_{\text{before}}$）。
+   - 基于最近 20 次全局作答窗口（`GLOBAL_WINDOW = 20`）与最近 5 次章内作答窗口（`CHAPTER_WINDOW = 5`）、先验均值 `prior_mu = 0.5`、先验强度 `prior_kappa = 4`、计数缩放 `count_scale = 10`、间隔天数缩放 `elapsed_days_scale = 3` 与未练章节默认间隔特征 `0.5`，构造全部落在 $[0, 1]$ 的 7 维向量 $x$ （其中 $x_0 = 1$ ， $x_3 = q_{\text{before}}$ ）。
 2. **数值稳定性保障**：
    - 使用 Apache Commons Math `CholeskyDecomposition` 对称正定分解求解 $A^{-1} b$ 与 $A^{-1} x$；对所有浮点运算执行有限值（`finite`）校验，对微负方差误差在 $[-10^{-12}, 0)$ 内钳制为零，超出阈值直接抛出数值异常并回滚事务。
 3. **确定性同分打破**：

@@ -44,3 +44,8 @@ python db/validate_seed.py \
 ```bash
 mvn -B -ntp -f backend/pom.xml -Dtest=DbConnectivityIT test
 ```
+
+## 4. 本地独立验收脚本说明
+
+目录中的 `course_m1.py`、`course_m2.py`、`m2_extended.py`、`course_formal.py` 与 `formal_g4_g5.py` 为本地独立 Windows MySQL 实机验收自动化脚本（依赖本地 DPAPI 凭据容器与独立实例路径），保留在仓库中供审阅者参考自动化测试、并发压测与只读对账实现；常规开发及离线回归测试无需运行这些脚本，也无需配置 DPAPI。
+
