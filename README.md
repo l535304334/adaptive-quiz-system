@@ -126,7 +126,7 @@ python -m unittest discover -s experiments
 python -m unittest discover -s experiments/fixtures
 ```
 
-> 说明：`experiments/test_formal_analysis.py` 含 2 项测试并依赖 `matplotlib`（见 `experiments/requirements-windows.txt`）。本次环境未安装该依赖，因此这 2 项无法执行（unittest 将导入失败记为 1 个错误），其余 18 项通过；安装 matplotlib 后完整为 20 项。Windows 下请保留仓库根目录的 `.gitattributes`，它禁止 Git 对 `experiments/config/main.frozen.json` 做换行符转换，确保冻结配置的 SHA256 校验一致。
+> 说明：`experiments/test_formal_analysis.py` 含 2 项测试并依赖 `matplotlib`（见 `experiments/requirements-windows.txt`）。本次维护分支在安装 matplotlib 后执行 `python -m unittest discover -s experiments`，**完整 20 项全部通过**；若未安装该依赖，unittest 会将导入失败记为 1 个错误（其余 18 项通过）。Windows 下请保留仓库根目录的 `.gitattributes`，它禁止 Git 对 `experiments/config/main.frozen.json` 做换行符转换，确保冻结配置的 SHA256 校验一致。
 
 ### 3. 本地启动预览
 
