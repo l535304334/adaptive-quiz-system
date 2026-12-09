@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "kind": "demo",
+  "questions": [
+    {
+      "code": "DEMO_DS01_01",
+      "revision": 1,
+      "chapterCode": "DS01",
+      "difficulty": "MEDIUM",
+      "type": "SINGLE",
+      "stem": "对正整数 n，外层循环从 i=1 开始，每轮后将 i 翻倍，直到 i>n。每轮内层执行 i 次常数时间操作。总时间复杂度的紧确界是什么？",
+      "options": [{"key":"A","text":"Θ(log n)"},{"key":"B","text":"Θ(n)"},{"key":"C","text":"Θ(n log n)"},{"key":"D","text":"Θ(n²)"}],
+      "answer": ["B"],
+      "explanation": "若末次 i 为 2^k，则操作总数为 1+2+…+2^k=2^(k+1)−1，至少为 n 且小于 2n。总时间为 Θ(n)。",
+      "sourceRef": "project-original:demo",
+      "reviewStatus": "APPROVED"
+    },
+    {
+      "code": "DEMO_DS01_02",
+      "revision": 1,
+      "chapterCode": "DS01",
+      "difficulty": "MEDIUM",
+      "type": "MULTIPLE",
+      "stem": "数组有 n≥2 个元素，只允许从左到右读取一次，输出只能追加且无法回读。比较、复制和输出一个定长元素均为常数成本。哪些任务可在最坏 Θ(n) 时间和 O(1) 额外空间内完成？",
+      "options": [
+        {"key":"A","text":"寻找最大元素并记录它第一次出现的位置"},
+        {"key":"B","text":"计算严格下降的相邻元素对数"},
+        {"key":"C","text":"按原数组下标从大到小依次输出所有元素"},
+        {"key":"D","text":"逐一输出值相等的所有位置对 (i,j)，其中 i<j"}
+      ],
+      "answer": ["A","B"],
+      "explanation": "A 只保存最大值和首个位置，B 只保存前一元素和计数。C 必须等到末尾才能开始输出，并记住此前数据。D 在元素全相等时有 n(n−1)/2 对，单是输出就需要 Θ(n²) 时间。",
+      "sourceRef": "project-original:demo",
+      "reviewStatus": "APPROVED"
+    },
+    {
+      "code": "DEMO_DS02_01",
+      "revision": 1,
+      "chapterCode": "DS02",
+      "difficulty": "MEDIUM",
+      "type": "TRUE_FALSE",
+      "stem": "非空单链表即使仅保存头指针、尾指针与结点的后继链接，也能在最坏情况下用 O(1) 次操作删除尾结点。",
+      "options": [{"key":"true","text":"正确"},{"key":"false","text":"错误"}],
+      "answer": false,
+      "explanation": "长度大于 1 时需要找到尾结点的前驱，将前驱的后继置空并更新尾指针。只有后继链接时须从头遍历，最坏 Θ(n)。",
+      "sourceRef": "project-original:demo",
+      "reviewStatus": "APPROVED"
+    },
+    {
+      "code": "DEMO_DS02_02",
+      "revision": 1,
+      "chapterCode": "DS02",
+      "difficulty": "MEDIUM",
+      "type": "SINGLE",
+      "stem": "顺序表初始为空，容量为 2。末尾插入时若容量已满，则将容量翻倍并搬移全部已有元素。连续插入第 1 至第 9 个元素，扩容累计搬移已有元素多少次？",
+      "options": [{"key":"A","text":"8"},{"key":"B","text":"9"},{"key":"C","text":"14"},{"key":"D","text":"16"}],
+      "answer": ["C"],
+      "explanation": "第 3、5、9 次插入前扩容，分别搬移 2、4、8 个元素，合计 14 次。",
+      "sourceRef": "project-original:demo",
+      "reviewStatus": "APPROVED"
+    }
+  ]
+}

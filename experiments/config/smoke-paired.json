@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "kind": "smoke",
+  "seeds": [9001, 9002, 9003],
+  "learnersPerSeed": 3,
+  "sessionsPerLearner": 2
+}

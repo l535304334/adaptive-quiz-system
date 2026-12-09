@@ -1,15 +1,12 @@
-# 首次同步采用允许清单；新增文件须先审查，再精确放行。
-# 此规则不保护已跟踪文件，也不会清除历史中的敏感内容。
-/*
-!/.gitignore
-!/AGENTS.md
-!/docs/
-!/选题报告优化稿.md
-!/选题最终评估.md
-/docs/*
-!/docs/PROJECT_CONTEXT.md
+# 本地私有交付物、课程原件与过程留档（仅本地保留，绝不上传）
+/local-deliverables/
+/.local-evidence/
+/.local-evidence.zip
+/archive/
+/legacy/
+/课程资料/
 
-# 即使以后扩大允许清单，下列本地资料仍默认排除。
+# 密钥、凭据与本地环境配置
 .env
 .env.*
 *.local.*
@@ -20,26 +17,38 @@ application-local.yaml
 *.p12
 *.pfx
 credentials*.json
-.workbuddy/
-.screenshots/
+
+# IDE、工具与系统临时文件
 .idea/
 .vscode/
+.workbuddy/
+.screenshots/
+.codex-build/
+Thumbs.db
+.DS_Store
+~$*
+
+# 构建产物、依赖缓存与虚拟环境
 node_modules/
-__pycache__/
-.venv/
-venv/
-.pytest_cache/
+frontend/dist/
+backend/target/
+backend/development/
 dist/
 build/
 target/
+*.jar
+*.war
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+experiments/results/
 *.log
 *.tmp
 *.bak
-~$*
-Thumbs.db
-.DS_Store
 
-# 报告、课程资料、汇报、题库须单独核对隐私与授权；原件留在本地。
+# 二进制文档与压缩归档（默认保留本地）
 *.doc
 *.docx
 *.ppt
@@ -47,4 +56,4 @@ Thumbs.db
 *.pdf
 *.zip
 *.7z
-/[[]题库[]]交互式刷题页面.html
+*.rar

@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "kind": "preregistration-candidate",
+  "environment": {
+    "platform": "Windows x64",
+    "python": "3.13.4",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "matplotlib": "3.11.2",
+    "environmentLock": "../requirements-windows.txt"
+  },
+  "seeds": [
+    2026112301, 2026112302, 2026112303, 2026112304, 2026112305, 2026112306,
+    2026112307, 2026112308, 2026112309, 2026112310, 2026112311, 2026112312,
+    2026112313, 2026112314, 2026112315, 2026112316, 2026112317, 2026112318,
+    2026112319, 2026112320, 2026112321, 2026112322, 2026112323, 2026112324,
+    2026112325, 2026112326, 2026112327, 2026112328, 2026112329, 2026112330
+  ],
+  "learnersPerSeed": 60,
+  "sessionsPerLearner": 10,
+  "decisionsPerSession": 10,
+  "strategies": ["LinUCB", "Random", "Weakest-first", "SM-2-inspired"],
+  "randomness": {
+    "algorithm": "sha256-keyed-v1",
+    "encoding": "ASCII fields separated by NUL, decimal integers and zero-based indices, first 53 bits divided by 2^53",
+    "initialKey": ["rootSeed", "initial", "learner", "chapter"],
+    "feedbackKey": ["rootSeed", "feedback", "learner", "globalStep", "stableVirtualQuestionCodeWithChapterAndDifficulty"],
+    "policyKey": ["rootSeed", "policy", "learner", "globalStep"],
+    "bootstrapKey": ["bootstrapSeed", "bootstrap", "replicate", "drawIndex"]
+  },
+  "independentTest": {
+    "before": 0,
+    "after": 100,
+    "curveAt": [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100],
+    "virtualItemsPerChapterAndDifficulty": 1,
+    "aggregation": "analytic mean over 24 equal chapter/difficulty cells, no sampled outcomes and no training"
+  },
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 2026112399,
+    "unit": "root seed, common resample indices for all paired comparisons",
+    "interval": "two-sided 95% percentile, linear quantiles",
+    "comparisons": "report all three paired intervals, without a multiplicity-adjusted significance claim"
+  },
+  "strategyDetails": {
+    "weakestTie": "ascending chapter code",
+    "spacedResetOnWrong": true,
+    "noCandidate": "record the exact failed seed/strategy/learner/step, mark the configuration incomplete, keep outputs and never drop or substitute a seed"
+  },
+  "sensitivity": {
+    "alpha": [0, 0.25, 1, 2],
+    "beta": [0, 0.15, 0.30, 0.50],
+    "lambda": [0.1, 1, 10]
+  },
+  "mixedFeedback": {
+    "comparison": "paired LinUCB pure SMART versus LinUCB with scheduled non-SMART opportunities on the same roots/learners and 100 decision budget",
+    "oneBasedSpecialPosition": 3,
+    "specialChapterRule": "DS01 plus (zero-based learner + zero-based session) mod 8 at MEDIUM",
+    "oneBasedWrongPosition": 8,
+    "wrongEligibilityAndOrder": "latest valid feedback wrong; apply stable existing question-exposure order within the legitimate set",
+    "emptyNonSmartPool": "fall back to SMART at that position; record a missed scheduled opportunity",
+    "updates": "all valid feedback trains the selected arm; only newly issued SMART counts as a smart exposure",
+    "reporting": "separate report with realized mode mix, outcomes and no-candidate events"
+  }
+}

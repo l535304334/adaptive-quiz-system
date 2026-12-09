@@ -1,0 +1,14 @@
+# Approval candidate. On the approved host, replace both placeholders with absolute paths using forward slashes.
+# Use the rendered file as the explicit --defaults-file, as the first server option.
+[mysqld]
+basedir="@MYSQL_BASEDIR@"
+datadir="@COURSE_ROOT@/data"
+bind-address=127.0.0.1
+port=3307
+mysqlx=0
+named-pipe=OFF
+shared-memory=OFF
+pid-file="@COURSE_ROOT@/run/course-m1.pid"
+log-error="@COURSE_ROOT@/logs/course-m1-error.log"
+tmpdir="@COURSE_ROOT@/tmp"
+skip-log-bin
