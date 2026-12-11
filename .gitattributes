@@ -1,0 +1,2 @@
+# 冻结配置以原始字节的 SHA256 校验，禁止 Git 做换行符转换
+experiments/config/main.frozen.json -text

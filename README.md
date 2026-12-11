@@ -50,6 +50,10 @@ $$A_k \leftarrow A_k + x_k x_k^\top, \qquad b_k \leftarrow b_k + r \cdot x_k$$
 
 ---
 
+## 系统架构
+
+前端 Vue 3 SPA → REST `/api/v1` → Spring Boot 模块化单体（auth / practice / question / recommendation / records / shared）→ MySQL 8；离线实验是独立的 Python 工具链。认证使用 Spring Security 会话与 CSRF 保护；LinUCB 模型按“用户 × 章节”存储。
+
 ## 项目目录结构
 
 ```text
@@ -126,6 +130,8 @@ python -m unittest discover -s experiments
 python -m unittest discover -s experiments/fixtures
 ```
 
+> 说明：`experiments/test_formal_analysis.py` 含 2 项测试并依赖 `matplotlib`（见 `experiments/requirements-windows.txt`）。本次维护分支在安装 matplotlib 后执行 `python -m unittest discover -s experiments`，**完整 20 项全部通过**；若未安装该依赖，unittest 会将导入失败记为 1 个错误（其余 18 项通过）。Windows 下请保留仓库根目录的 `.gitattributes`，它禁止 Git 对 `experiments/config/main.frozen.json` 做换行符转换，确保冻结配置的 SHA256 校验一致。
+
 ### 3. 本地启动预览
 
 #### 方式 A：无数据库健康预览
@@ -200,6 +206,13 @@ npm --prefix frontend run dev
 | 离线实验与数值复算 | `python -m unittest discover -s experiments` & `experiments/fixtures` | 20 项仿真确定性与配对统计测试 + 12 项 G4 跨语言原始行复算测试 |
 
 ---
+
+## 已知限制与许可证
+
+- 离线测试不需要数据库；完整联跑与集成测试需要 MySQL 8.0.17+。
+- `experiments` 的 2 项分析测试需要 `matplotlib`；未安装时 unittest 会记录 1 个导入错误。
+- 项目当前**未声明 LICENSE**，默认保留所有权利；Public ≠ Open Source。是否需要开源由作者决定。
+- 真实题库、用户学习数据与本地证据不入库。
 
 ## 隐私与安全说明
 
